@@ -6,49 +6,80 @@
 
 | Método | Endpoint | Descrição |
 |--------|----------|-----------|
-| POST | `/api/login` | Autenticação, retorna token |
-| POST | `/api/logout` | Revoga token (auth) |
+| POST | `/api/register` | Registro de novo usuário |
+| POST | `/api/login` | Autenticação — retorna token Sanctum |
 
-## Machines
+## Autenticado (qualquer role)
 
-| Método | Endpoint | Role mínimo |
-|--------|----------|-------------|
-| GET | `/api/machines` | operador |
-| GET | `/api/machines/{id}` | operador |
-| POST | `/api/machines` | gerente |
-| PUT | `/api/machines/{id}` | gerente |
-| DELETE | `/api/machines/{id}` | admin |
+| Método | Endpoint | Descrição |
+|--------|----------|-----------|
+| POST | `/api/logout` | Revoga o token atual |
+| GET | `/api/me` | Retorna dados do usuário logado |
 
-## Service Orders
+## Machines — `admin` e `gerente`
 
-| Método | Endpoint | Role mínimo |
-|--------|----------|-------------|
-| GET | `/api/service-orders` | tecnico |
-| GET | `/api/service-orders/{id}` | tecnico |
-| POST | `/api/service-orders` | gerente |
-| PUT | `/api/service-orders/{id}` | tecnico |
-| DELETE | `/api/service-orders/{id}` | admin |
+| Método | Endpoint | Descrição |
+|--------|----------|-----------|
+| GET | `/api/machines` | Lista todas as máquinas |
+| GET | `/api/machines/{id}` | Detalhes de uma máquina |
+| POST | `/api/machines` | Cadastra nova máquina |
+| PUT | `/api/machines/{id}` | Atualiza máquina |
+| DELETE | `/api/machines/{id}` | Remove máquina |
 
-## Maintenance Logs
+## Service Orders — `admin`, `gerente` e `tecnico`
 
-| Método | Endpoint | Role mínimo |
-|--------|----------|-------------|
-| GET | `/api/service-orders/{id}/logs` | tecnico |
-| POST | `/api/service-orders/{id}/logs` | tecnico |
+| Método | Endpoint | Descrição |
+|--------|----------|-----------|
+| GET | `/api/service-orders` | Lista ordens de serviço |
+| GET | `/api/service-orders/{id}` | Detalhes de uma ordem |
+| POST | `/api/service-orders` | Abre nova ordem |
+| PUT | `/api/service-orders/{id}` | Atualiza ordem |
+| DELETE | `/api/service-orders/{id}` | Remove ordem |
 
-## Status Alerts
+## Maintenance Logs — `admin`, `gerente` e `tecnico`
 
-| Método | Endpoint | Role mínimo |
-|--------|----------|-------------|
-| GET | `/api/alerts` | operador |
-| POST | `/api/alerts` | gerente |
-| PATCH | `/api/alerts/{id}/resolve` | gerente |
+| Método | Endpoint | Descrição |
+|--------|----------|-----------|
+| GET | `/api/maintenance-logs` | Lista todos os logs |
+| GET | `/api/maintenance-logs/{id}` | Detalhes de um log |
+| POST | `/api/maintenance-logs` | Registra log de manutenção |
+| PUT | `/api/maintenance-logs/{id}` | Atualiza log |
+| DELETE | `/api/maintenance-logs/{id}` | Remove log |
 
-## Users (admin only)
+## Machine Readings — `admin`, `gerente` e `tecnico`
 
-| Método | Endpoint |
-|--------|----------|
-| GET | `/api/users` |
-| POST | `/api/users` |
-| PUT | `/api/users/{id}` |
-| DELETE | `/api/users/{id}` |
+| Método | Endpoint | Descrição |
+|--------|----------|-----------|
+| GET | `/api/machine-readings` | Lista leituras de sensores |
+| GET | `/api/machine-readings/{id}` | Detalhe de uma leitura |
+| POST | `/api/machine-readings` | Registra nova leitura |
+| PUT | `/api/machine-readings/{id}` | Atualiza leitura |
+| DELETE | `/api/machine-readings/{id}` | Remove leitura |
+
+## Status Alerts — `admin` e `gerente`
+
+| Método | Endpoint | Descrição |
+|--------|----------|-----------|
+| GET | `/api/status-alerts` | Lista alertas de status |
+| GET | `/api/status-alerts/{id}` | Detalhe de um alerta |
+| POST | `/api/status-alerts` | Cria alerta manual |
+| PUT | `/api/status-alerts/{id}` | Atualiza alerta |
+| DELETE | `/api/status-alerts/{id}` | Remove alerta |
+
+## Users — `admin` apenas
+
+| Método | Endpoint | Descrição |
+|--------|----------|-----------|
+| GET | `/api/users` | Lista usuários |
+| GET | `/api/users/{id}` | Detalhe de usuário |
+| POST | `/api/users` | Cria usuário |
+| PUT | `/api/users/{id}` | Atualiza usuário |
+| DELETE | `/api/users/{id}` | Remove usuário |
+
+---
+
+> **Nota:** As permissões são controladas via middleware `role:` do Spatie, não por lógica
+> dentro dos controllers. Ver [[Permissões (Spatie)]].
+>
+> A rota `PATCH /api/alerts/{id}/resolve` do planejamento anterior **não foi implementada** —
+> resolução acontece via `PUT /api/status-alerts/{id}` com `is_read: true`.
