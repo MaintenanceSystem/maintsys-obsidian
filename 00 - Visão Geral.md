@@ -7,20 +7,22 @@ Projeto acadêmico para gestão de ordens de serviço, manutenção preventiva/c
 | Camada | Tecnologia |
 |--------|-----------|
 | Backend | Laravel 11 (API REST) |
-| Web | Svelte |
+| Web | SvelteKit |
 | Mobile | Flutter |
 | Auth | Laravel Sanctum |
 | RBAC | Spatie Laravel Permission |
-| Banco | MySQL |
+| Banco | MySQL 8 |
 | IoT (futuro) | ESP32 via MQTT |
 
 ## Módulos principais
 
-- Cadastro e localização de máquinas (`map_pos_x`, `map_pos_y`)
-- Ordens de serviço preventivas e corretivas
-- Histórico de manutenção e alertas
+- Cadastro de máquinas com número de série, modelo e localização
+- Ordens de serviço preventivas e corretivas com atribuição de técnico
+- Logs de manutenção com tipo de defeito
+- Leituras de sensores por chave (`sensor_key`) com unidade
+- Alertas de transição de status de máquina
 - Relatórios e dashboards
-- Gestão de usuários por papel
+- Gestão de usuários por papel (admin, gerente, tecnico, operador)
 
 ## Protótipo
 
@@ -30,7 +32,9 @@ Figma key: `CwA5oerq1iySYBkDdsWGLk`
 
 - [[Stack]] — tecnologias e versões
 - [[Fluxo da API]] — comunicação cliente ↔ backend
-- [[Tabelas]] — esquema do banco
+- [[Tabelas]] — esquema do banco de dados
+- [[ERD]] — diagrama de entidade-relacionamento
 - [[Rotas]] — endpoints da API
 - [[Permissões (Spatie)]] — roles e abilities
+- [[07 - Manutenções nos Tornos/Índice|Manutenções nos Tornos]] — guia de manutenção específico para tornos
 - [[06 - Pendências]] — tarefas em aberto
